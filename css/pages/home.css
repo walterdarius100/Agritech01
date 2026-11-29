@@ -312,6 +312,8 @@
 
   .home-project-intro {
     display: contents;
+    /* Place the intro’s only focusable element after the gallery links. */
+    reading-order: 1;
   }
 
   .home-project-layout > .home-project-grid {
