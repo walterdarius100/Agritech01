@@ -20,11 +20,18 @@ function getArticleImage(article) {
   return article?.coverImage || 'assets/images/logo-agritech.png';
 }
 
+const MOBILE_CATEGORY_LABELS = new Map([
+  ['Actualités et analyses', 'Actualités'],
+  ['Production animale', 'Élevage'],
+  ['Production végétale', 'Cultures'],
+]);
+
 export function renderResponsiveCategoryLabel(category) {
-  if (category === 'Actualités et analyses') {
-    return '<span>Actualités<span class="article-category-suffix"> et analyses</span></span>';
-  }
-  return escapeHtml(category);
+  const fullLabel = escapeHtml(category);
+  const shortLabel = MOBILE_CATEGORY_LABELS.get(category);
+  if (!shortLabel) return fullLabel;
+
+  return `<span class="article-category-full">${fullLabel}</span><span class="article-category-short" aria-hidden="true">${shortLabel}</span>`;
 }
 
 export function renderFeaturedArticle({ container, article }) {
