@@ -20,6 +20,13 @@ function getArticleImage(article) {
   return article?.coverImage || 'assets/images/logo-agritech.png';
 }
 
+export function renderResponsiveCategoryLabel(category) {
+  if (category === 'Actualités et analyses') {
+    return '<span>Actualités<span class="article-category-suffix"> et analyses</span></span>';
+  }
+  return escapeHtml(category);
+}
+
 export function renderFeaturedArticle({ container, article }) {
   if (!container) return;
 
@@ -35,7 +42,7 @@ export function renderFeaturedArticle({ container, article }) {
       </a>
       <div class="featured-article-body">
         <div class="article-meta">
-          <span class="tag">${escapeHtml(getOfficialCategory(article.category) || article.category)}</span>
+          <span class="tag">${renderResponsiveCategoryLabel(getOfficialCategory(article.category) || article.category)}</span>
           <time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(formatArticleDate(article.publishedAt))}</time>
         </div>
         <h3><a href="${getArticleUrl(article)}">${escapeHtml(article.title)}</a></h3>

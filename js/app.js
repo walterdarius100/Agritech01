@@ -587,7 +587,24 @@ document.addEventListener('DOMContentLoaded', function initAgriTechSite() {
     }
   }
 
-  renderProjects(document.querySelector('#homeProjectGrid'), document.querySelector('#homeProjectsPending'));
+  const projectGrid = document.querySelector('#homeProjectGrid');
+  const projectStatus = document.querySelector('#homeProjectsPending');
+  const projectCta = document.querySelector('.home-project-cta');
+  if (projectGrid && projectStatus && projectCta) {
+    const mobileProjects = window.matchMedia('(max-width: 620px)');
+    const placeProjectCta = () => {
+      const anchor = mobileProjects.matches ? projectGrid : projectStatus;
+      if (projectCta.parentElement === anchor.parentElement) return;
+
+      const hadFocus = document.activeElement === projectCta;
+      if (mobileProjects.matches) projectGrid.after(projectCta);
+      else projectStatus.before(projectCta);
+      if (hadFocus) projectCta.focus({ preventScroll: true });
+    };
+    placeProjectCta();
+    mobileProjects.addEventListener('change', placeProjectCta);
+  }
+  renderProjects(projectGrid, projectStatus);
   renderServices({ serviceGrid: elements.serviceGrid, services: featuredServices, setupScrollReveal });
   renderCourses({ courseGrid: elements.courseGrid, courses: featuredCourses, setupScrollReveal, updateCourseCarousel });
   renderTestimonials({ testimonialTrack: elements.testimonialTrack, testimonialDots: elements.testimonialDots, testimonials, updateTestimonialCarousel });
