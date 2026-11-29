@@ -307,21 +307,17 @@
   .home-page .home-project-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    reading-flow: grid-rows;
   }
 
   .home-project-intro {
     display: contents;
-    /* Place the intro’s only focusable element after the gallery links. */
-    reading-order: 1;
   }
 
   .home-project-layout > .home-project-grid {
     margin-top: 28px;
   }
 
-  .home-project-intro .home-project-cta {
-    order: 1;
+  .home-project-layout > .home-project-cta {
     justify-self: start;
   }
 }

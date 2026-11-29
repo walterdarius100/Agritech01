@@ -169,6 +169,17 @@ try {
     await homeGallery.locator('img').last().waitFor({ state: 'visible' });
     assert.equal(await homeGallery.locator('img.is-loaded').count(), 3);
     assert.equal(await homeGallery.getByText('Photo à venir').count(), 0);
+    const homeCta = page.locator('.home-project-cta');
+    const galleryLinks = homeGallery.getByRole('link');
+    if (width <= 620) {
+      await galleryLinks.last().focus();
+      await page.keyboard.press('Tab');
+      assert.ok(await homeCta.evaluate(link => link === document.activeElement));
+    } else {
+      await homeCta.focus();
+      await page.keyboard.press('Tab');
+      assert.ok(await galleryLinks.first().evaluate(link => link === document.activeElement));
+    }
 
     for (const [path, label] of [['services.html', 'Accompagnement complet'], ['formations.html', 'Portail Academy']]) {
       await page.goto(origin + '/' + path);
