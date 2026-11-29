@@ -1,6 +1,6 @@
 import { escapeHtml } from '../utils/sanitize.js';
 import { sanitizeArticleHtml } from '../utils/article-html.js';
-import { formatArticleDate } from '../components/render-articles.js';
+import { formatArticleDate, renderResponsiveCategoryLabel } from '../components/render-articles.js';
 import { getArticleBySlug, getPublishedArticles } from '../services/articles-service.js';
 import { initMobileMenu, initScrollReveal } from './page-utils.js';
 import { initArticleNewsletter, initArticleNewsletterPreview } from './article-newsletter.js';
@@ -393,7 +393,7 @@ function renderArticle(article, relatedArticles = []) {
       <section class="article-detail-hero">
         <div class="article-detail-hero-inner reveal is-visible">
           <div class="article-detail-meta">
-            ${category ? `<span class="article-detail-category">${escapeHtml(category)}</span>` : ''}
+            ${category ? `<span class="article-detail-category">${renderResponsiveCategoryLabel(category)}</span>` : ''}
             <time class="article-detail-date" datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(formatArticleDate(article.publishedAt))}</time>
           </div>
 
